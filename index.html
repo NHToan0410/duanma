@@ -15879,7 +15879,8 @@ const AUTH_KEY = 'eduquiz_auth_session_v2';
 const USERS_DB_KEY = 'eduquiz_users_db_v1';
 let currentSession = null;
 try {
-  const s = localStorage.getItem(AUTH_KEY);
+  localStorage.removeItem(AUTH_KEY);
+  const s = sessionStorage.getItem(AUTH_KEY);
   if (s) currentSession = JSON.parse(s);
 } catch (e) {}
 
@@ -15989,7 +15990,7 @@ function handleLogin(e) {
     }
   }
   errEl.classList.remove('show');
-  localStorage.setItem(AUTH_KEY, JSON.stringify(currentSession));
+  sessionStorage.setItem(AUTH_KEY, JSON.stringify(currentSession));
   document.getElementById('loginOverlay').classList.add('hidden');
   applyRolePermissions();
   showToast(isAdmin() ? '👑 Xin chào Admin!' : `🎓 Xin chào ${currentSession.name}!`);
@@ -16052,6 +16053,7 @@ function handleRegister(e) {
 function logoutUser() {
   stopTimer();
   currentSession = null;
+  sessionStorage.removeItem(AUTH_KEY);
   localStorage.removeItem(AUTH_KEY);
   document.getElementById('loginUsername').value = '';
   document.getElementById('loginPassword').value = '';
